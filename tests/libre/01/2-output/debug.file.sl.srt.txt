@@ -1,0 +1,5 @@
+[
+  "Zdravo, svet",
+  "Drzna sem. Jaz sem poševna. Jaz sem rdeča.",
+  "Končano"
+]

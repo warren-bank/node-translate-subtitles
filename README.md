@@ -1,6 +1,6 @@
 ### [translate-subtitles](https://github.com/warren-bank/node-translate-subtitles)
 
-Command-line utility to use the [LibreTranslate&trade;](https://github.com/LibreTranslate/LibreTranslate) service to translate subtitle text files.
+Command-line utility to use an online language translation service to automate the localization of subtitle text files.
 
 #### Features:
 
@@ -14,19 +14,20 @@ Command-line utility to use the [LibreTranslate&trade;](https://github.com/Libre
 
 #### Requirements:
 
-* access to a server hosting the [LibreTranslate server API](https://github.com/LibreTranslate/LibreTranslate#mirrors)
-  - API key
-  - API URL
+* access to a server hosting one of the supported language translation service APIs
+  - [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate#mirrors)
+    * API key
+    * API URL
+  - [DeepL](https://www.deepl.com/en/pro-api)
+    * API key
 
 #### Supported Languages
 
-* a real-time JSON array of supported language objects is returned from the [API](https://libretranslate.com/docs) endpoint: [`/languages`](https://libretranslate.com/languages)
-* [this table](https://github.com/warren-bank/node-libre-language-translator#supported-languages) summarizes its response
-  - results may vary:
-    * over time
-    * per server
-  - when the `--output-language` option is not specified:
-    * a real-time list is obtained of all supported output languages for the specified input language at the specified [LibreTranslate server API](https://github.com/LibreTranslate/LibreTranslate#mirrors)
+* the list of supported input and output languages depends upon the chosen API
+  - [LibreTranslate](https://github.com/warren-bank/node-libre-language-translator#supported-languages)
+    * there is no guarantee for consistency, either between server instances or over time
+    * to obtain a real-time list of supported languages from a specific server instance, directly query its `<API URL>/languages` [API](https://libretranslate.com/docs) endpoint
+  - [DeepL](https://github.com/warren-bank/node-deepl-language-translator#supported-input-languages)
 
 #### Installation:
 
@@ -49,16 +50,25 @@ options:
 "--version"
     Display the version.
 
+"-s" <service>
+"--api-service" <service>
+    [required] Name of language translation service API.
+    enum: "libre", "deepl"
+
 "-k" <key>
 "--api-key" <key>
-    [optional] LibreTranslate server API key.
-    Fallback: Value of the "LIBRE_TRANSLATE_API_KEY" environment variable, if one exists.
+    [optional] API key.
+    Fallback for "libre" service: Value of the "LIBRE_TRANSLATE_API_KEY" environment variable, if one exists.
+    Fallback for "deepl" service: Value of the "DEEPL_TRANSLATE_API_KEY" environment variable, if one exists.
 
 "-u" <url>
 "--api-url" <url>
-    [optional] LibreTranslate server API URL.
-    Fallback: Value of the "LIBRE_TRANSLATE_API_URL" environment variable, if one exists.
-    Default: "https://libretranslate.com"
+    [optional] API URL.
+    Fallback for "libre" service: Value of the "LIBRE_TRANSLATE_API_URL" environment variable, if one exists.
+    Fallback for "deepl" service: Value of the "DEEPL_TRANSLATE_API_URL" environment variable, if one exists.
+    Default for "libre" service: "https://libretranslate.com"
+    Default for "deepl" service for free accounts: "https://api-free.deepl.com/v2"
+    Default for "deepl" service for paid accounts: "https://api.deepl.com/v2"
 
 "-i" <language>
 "--input-language" <language>
@@ -125,27 +135,33 @@ options:
 
 #### Examples:
 
-1. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/01): single subtitle text file
+1. [example](./tests/libre/01): single subtitle text file
+   - use LibreTranslate service API
    - translate to all supported languages
    - save translations in different output directory
 
-2. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/02): single subtitle text file
+2. [example](./tests/libre/02): single subtitle text file
+   - use LibreTranslate service API
    - translate to one specific language
    - save translation in different output directory
 
-3. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/03): single subtitle text file
+3. [example](./tests/libre/03): single subtitle text file
+   - use LibreTranslate service API
    - translate to one specific language
    - save translation in same directory
 
-4. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/04): single directory with multiple subtitle text files
+4. [example](./tests/libre/04): single directory with multiple subtitle text files
+   - use LibreTranslate service API
    - translate to one specific language
    - save translations in different output directory
 
-5. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/05): single directory with multiple subtitle text files
+5. [example](./tests/libre/05): single directory with multiple subtitle text files
+   - use LibreTranslate service API
    - translate to one specific language
    - save translations in same directory
 
-6. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/06): nested directory tree with multiple subtitle text files
+6. [example](./tests/libre/06): nested directory tree with multiple subtitle text files
+   - use LibreTranslate service API
    - translate to one specific language
    - recurse into input subdirectories
    - save translations in different output directory without mirroring
@@ -157,7 +173,8 @@ options:
            - `/out/file.2.de.srt`
            - `/out/file.3.de.srt`
 
-7. [example](https://github.com/warren-bank/node-translate-subtitles/tree/master/tests/07): nested directory tree with multiple subtitle text files
+7. [example](./tests/libre/07): nested directory tree with multiple subtitle text files
+   - use LibreTranslate service API
    - translate to one specific language
    - recurse into input subdirectories
    - save translations in different output directory with mirroring

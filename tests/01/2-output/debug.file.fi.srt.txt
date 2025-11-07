@@ -1,5 +1,0 @@
-[
-  "Hei, maailma",
-  "Olen rohkea. Olen kursivoinut. Olen punainen.",
-  "Valmis"
-]

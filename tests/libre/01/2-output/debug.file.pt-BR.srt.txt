@@ -1,0 +1,5 @@
+[
+  "Olá, Mundo",
+  "Eu sou ousada. Sou itálico. Eu sou vermelho.",
+  "Feito"
+]

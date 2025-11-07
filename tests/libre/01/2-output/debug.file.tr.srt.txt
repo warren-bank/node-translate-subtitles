@@ -1,0 +1,5 @@
+[
+  "Merhaba, Dünya",
+  "Ben cesurum. I am italic. Ben kırmızıyım.",
+  "Done"
+]

@@ -1,0 +1,5 @@
+[
+  "Sveiki, pasaulis",
+  "Esu drąsus. Aš kursyvas. Man raudona.",
+  "@ action: button"
+]

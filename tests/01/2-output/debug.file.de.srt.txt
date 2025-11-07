@@ -1,5 +1,0 @@
-[
-  "Hallo, Welt",
-  "Ich bin mutig. Ich bin italienisch. Ich bin rot.",
-  "Artikel 2"
-]

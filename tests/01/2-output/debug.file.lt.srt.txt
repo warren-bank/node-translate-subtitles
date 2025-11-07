@@ -1,5 +1,0 @@
-[
-  "Labas, Pasaulis",
-  "Esu drąsus. Aš kursyvas. Aš raudonas.",
-  "Atlikta"
-]

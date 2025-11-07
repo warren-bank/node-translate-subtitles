@@ -1,5 +1,0 @@
-[
-  "Merhaba, Dünya",
-  "Ben cesurum. Ben bualikim. Ben kırmızıyım.",
-  "Done"
-]

@@ -1,0 +1,5 @@
+[
+  "Labdien, pasaule",
+  "Esmu drosmīgs. Es esmu slīps. Es esmu sarkans.",
+  "Pabeigts"
+]

@@ -1,5 +1,0 @@
-[
-  "Zdravím, svet",
-  "Som odvážny. Som kurzívou. Som červená.",
-  "Hotovo"
-]
